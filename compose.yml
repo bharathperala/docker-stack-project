@@ -5,13 +5,15 @@ services:
       replicas: 1
     ports:
       - "3306:3306"
+    volumes:
+     - app:/var/lib/mysql
     networks:
       - mynetwork
 
   application:
     image: bharath0803/project:appimage-v1
     deploy:
-      replicas: 2
+      replicas: 3
     ports:
       - "2222:8080"
     networks:
@@ -20,4 +22,6 @@ services:
 networks:
   mynetwork:
     driver: overlay
-
+volumes:
+  app:
+   
