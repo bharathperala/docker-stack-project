@@ -1,0 +1,23 @@
+services:
+  devopsdb:
+    image: bharath0803/project:dbimage-v1
+    deploy:
+      replicas: 1
+    ports:
+      - "3306:3306"
+    networks:
+      - mynetwork
+
+  application:
+    image: bharath0803/project:appimage-v1
+    deploy:
+      replicas: 2
+    ports:
+      - "2222:8080"
+    networks:
+      - mynetwork
+
+networks:
+  mynetwork:
+    driver: overlay
+
